@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-env-file}
+      DATABASE_URL: sqlite:////data/recipes.db
+      SEED_USER_EMAIL: ${SEED_USER_EMAIL:-admin@example.com}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-admin123}
+    volumes:
+      - db_data:/data   # keeps the SQLite file between restarts
+volumes:
+  db_data:

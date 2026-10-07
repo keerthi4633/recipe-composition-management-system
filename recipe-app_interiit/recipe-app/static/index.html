@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Composer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">🍳 Recipe Composer</a>
+    <div id="userbox"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <button id="new-btn" class="btn primary block">+ New recipe</button>
+      <input id="search" type="search" placeholder="Search recipes…" autocomplete="off">
+      <select id="category-filter"><option value="">All categories</option></select>
+      <label id="mine-label" class="check" hidden><input id="mine" type="checkbox"> Only my recipes</label>
+      <p id="list-count" class="muted small"></p>
+      <ul id="recipe-list" class="recipe-list"></ul>
+    </aside>
+
+    <main id="main" class="main"></main>
+  </div>
+
+  <dialog id="auth-dialog"><div id="auth-body"></div></dialog>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
